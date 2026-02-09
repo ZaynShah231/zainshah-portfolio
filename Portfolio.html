@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Zain Ul Abideen - Elite Full Stack Developer</title>
+    <meta name="description" content="Award-winning Full Stack Developer specializing in Flutter, Kotlin, Python APIs, WordPress & Shopify. Professional designer with 2+ years of excellence.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0A0E1A;
+            --secondary-bg: #111827;
+            --accent-cyan: #00FFF0;
+            --accent-magenta: #FF00AA;
+            --accent-gold: #FFD700;
+            --text-primary: #FFFFFF;
+            --text-secondary: #C9D1D9;
+            --text-muted: #8B949E;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: all 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            box-shadow: 0 0 20px var(--accent-cyan);
+        }
+
+        .cursor.active {
+            transform: scale(1.5);
+            border-color: var(--accent-magenta);
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* Animated Background Gradient */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #0A0E1A 0%, #1a1340 50%, #0A0E1A 100%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: floatOrb 30s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--accent-cyan) 0%, transparent 70%);
+            top: -20%;
+            right: -15%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-magenta) 0%, transparent 70%);
+            bottom: -15%;
+            left: -10%;
+            animation-delay: 10s;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #7B2FF7 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            animation-delay: 20s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(100px, -100px) rotate(90deg) scale(1.1); }
+            50% { transform: translate(-80px, 80px) rotate(180deg) scale(0.9); }
+            75% { transform: translate(80px, 100px) rotate(270deg) scale(1.05); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 26, 0.6);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 26, 0.95);
+            box-shadow: 0 10px 50px rgba(0, 255, 240, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: white !important;
+            box-shadow: 0 10px 40px rgba(0, 255, 240, 0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-cta:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 60px rgba(0, 255, 240, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            background: #10B981;
+            border-radius: 50%;
+            animation: pulseGlow 2s infinite;
+            box-shadow: 0 0 20px #10B981;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 20px #10B981; }
+            50% { opacity: 0.7; transform: scale(0.9); box-shadow: 0 0 10px #10B981; }
+        }
+
+        .hero-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-name {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-magenta) 50%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientFlow 4s ease infinite;
+            display: block;
+            font-style: italic;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-role {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero-bio {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 900px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        .hero-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--accent-cyan);
+            padding: 1.3rem 3rem;
+            border-radius: 50px;
+            margin: 2rem 0 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 50px rgba(0, 255, 240, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-email::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 240, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .hero-email:hover::before {
+            left: 100%;
+        }
+
+        .hero-email:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 70px rgba(0, 255, 240, 0.4);
+            border-color: var(--accent-magenta);
+            color: var(--accent-magenta);
+        }
+
+        .email-icon {
+            font-size: 1.6rem;
+            animation: bounceEmail 2s infinite;
+        }
+
+        @keyframes bounceEmail {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1.4rem 3.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            color: white;
+            box-shadow: 0 20px 60px rgba(0, 255, 240, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(0, 255, 240, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass);
+            border-color: var(--accent-cyan);
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 255, 240, 0.3);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            padding: 4rem 4rem;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+        }
+
+        .stat {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-15px);
+        }
+
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4.5rem;
+            font-weight: 400;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3.5rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.05), rgba(255, 0, 170, 0.05));
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 40px 80px rgba(0, 255, 240, 0.25);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 10px 20px rgba(0, 255, 240, 0.3));
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            padding: 0.9rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-weight: 500;
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent-cyan);
+            font-weight: 900;
+            font-size: 1.3rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .skill-category {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 25px 60px rgba(0, 255, 240, 0.2);
+        }
+
+        .skill-category h3 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .skill-icon {
+            font-size: 2.2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 2rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .skill-level {
+            font-weight: 700;
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .skill-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+            border-radius: 10px;
+            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 30px var(--accent-cyan);
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 40px 100px rgba(0, 255, 240, 0.3);
+        }
+
+        .project-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 240, 0.4), rgba(255, 0, 170, 0.4));
+            transition: opacity 0.5s;
+        }
+
+        .project-card:hover .project-image::before {
+            opacity: 0;
+        }
+
+        .project-emoji {
+            font-size: 7rem;
+            opacity: 0.4;
+            transition: all 0.5s;
+        }
+
+        .project-card:hover .project-emoji {
+            transform: scale(1.3) rotate(15deg);
+            opacity: 0.6;
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tag {
+            background: rgba(0, 255, 240, 0.1);
+            border: 1px solid rgba(0, 255, 240, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-card h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-card .project-desc {
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            color: var(--accent-cyan);
+            font-size: 1.3rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 2rem;
+            left: 2.5rem;
+            font-size: 10rem;
+            color: var(--accent-cyan);
+            opacity: 0.08;
+            font-family: 'DM Serif Display', serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 30px 70px rgba(0, 255, 240, 0.2);
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 5px;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            line-height: 2;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 15px 40px rgba(0, 255, 240, 0.3);
+        }
+
+        .author-info h4 {
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            font-size: 1.15rem;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .contact-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3.5rem;
+            transition: all 0.4s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 30px 70px rgba(0, 255, 240, 0.2);
+        }
+
+        .contact-card h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.8rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid transparent;
+        }
+
+        .contact-method:hover {
+            background: rgba(0, 255, 240, 0.05);
+            border-color: var(--accent-cyan);
+            transform: translateX(15px);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 255, 240, 0.3);
+            flex-shrink: 0;
+        }
+
+        .contact-info h4 {
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            font-size: 1.15rem;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            border-color: var(--accent-cyan);
+            transform: translateY(-10px) rotate(15deg);
+            box-shadow: 0 20px 50px rgba(0, 255, 240, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-bg);
+            padding: 3.5rem 4rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 3rem;
+            right: 3rem;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            box-shadow: 0 15px 40px rgba(0, 255, 240, 0.4);
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-12px) scale(1.15);
+            box-shadow: 0 25px 60px rgba(0, 255, 240, 0.6);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            width: 35px;
+            height: 3px;
+            background: var(--accent-cyan);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-grid,
+            .projects-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1.2rem 2rem;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 14, 26, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                display: none;
+                border-top: 1px solid var(--glass-border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 6rem 2rem 3rem;
+            }
+
+            section {
+                padding: 5rem 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.5rem;
+            }
+
+            .services-grid,
+            .projects-grid,
+            .testimonials-grid,
+            .skills-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scroll-top {
+                bottom: 2rem;
+                right: 2rem;
+                width: 60px;
+                height: 60px;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-role {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Animated Background -->
+    <div class="bg-gradient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Zain.</div>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="status-indicator"></span>
+                <span>AVAILABLE FOR FREELANCE WORK</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="hero-name">Syed Zain Ul Abideen</span>
+            </h1>
+
+            <p class="hero-role">Elite Full Stack Developer & Designer</p>
+
+            <p class="hero-bio">
+                Transforming visionary ideas into exceptional digital realities. With 2+ years of mastery in Flutter, Kotlin, Python APIs, WordPress, Shopify, and advanced design expertise in Adobe Photoshop & Illustrator, I deliver solutions that don't just work—they excel.
+            </p>
+
+            <a href="mailto:shahidzain014@gmail.com" class="hero-email">
+                <span class="email-icon">✉</span>
+                <span>shahidzain014@gmail.com</span>
+            </a>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <span>View Portfolio</span>
+                    <span>→</span>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span>Get In Touch</span>
+                    <span>★</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-number" data-target="2">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-target="100">0</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-target="10">0</div>
+                <div class="stat-label">Tech Stack Mastered</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header">
+            <div class="section-label">What I Offer</div>
+            <h2 class="section-title">Premium Services</h2>
+            <p class="section-subtitle">End-to-end solutions crafted with precision, powered by cutting-edge technology</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card" data-tilt data-tilt-max="8">
+                <div class="service-icon">📱</div>
+                <h3>Mobile Development</h3>
+                <p>Stunning, high-performance mobile applications using Flutter and Kotlin for iOS and Android platforms.</p>
+                <ul class="service-features">
+                    <li>Cross-platform Flutter apps</li>
+                    <li>Native Android with Kotlin</li>
+                    <li>Clean architecture & SOLID principles</li>
+                    <li>Smooth animations & transitions</li>
+                    <li>Firebase & backend integration</li>
+                    <li>State management mastery</li>
+                </ul>
+            </div>
+
+            <div class="service-card" data-tilt data-tilt-max="8">
+                <div class="service-icon">⚡</div>
+                <h3>Backend Development</h3>
+                <p>Robust, scalable APIs and backend systems using Python frameworks for enterprise applications.</p>
+                <ul class="service-features">
+                    <li>RESTful API development</li>
+                    <li>Python (Django/Flask/FastAPI)</li>
+                    <li>Database architecture & optimization</li>
+                    <li>Secure authentication systems</li>
+                    <li>Third-party integrations</li>
+                    <li>Cloud deployment & scaling</li>
+                </ul>
+            </div>
+
+            <div class="service-card" data-tilt data-tilt-max="8">
+                <div class="service-icon">🛒</div>
+                <h3>E-Commerce Solutions</h3>
+                <p>Powerful online stores with WordPress, Shopify, and custom solutions that maximize conversions.</p>
+                <ul class="service-features">
+                    <li>Shopify store customization</li>
+                    <li>WooCommerce development</li>
+                    <li>Payment gateway integration</li>
+                    <li>Inventory management</li>
+                    <li>SEO & conversion optimization</li>
+                    <li>Performance tuning</li>
+                </ul>
+            </div>
+
+            <div class="service-card" data-tilt data-tilt-max="8">
+                <div class="service-icon">🎨</div>
+                <h3>Graphic Design</h3>
+                <p>Professional visual design using Adobe Photoshop & Illustrator to create stunning brand identities.</p>
+                <ul class="service-features">
+                    <li>Logo & brand identity</li>
+                    <li>UI/UX design mockups</li>
+                    <li>Social media graphics</li>
+                    <li>Marketing materials</li>
+                    <li>Print & digital design</li>
+                    <li>Certified Advanced Designer</li>
+                </ul>
+            </div>
+
+            <div class="service-card" data-tilt data-tilt-max="8">
+                <div class="service-icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>Modern, responsive websites with cutting-edge technologies delivering exceptional experiences.</p>
+                <ul class="service-features">
+                    <li>WordPress custom themes</li>
+                    <li>Responsive design</li>
+                    <li>Modern JavaScript frameworks</li>
+                    <li>Progressive Web Apps</li>
+                    <li>Website optimization</li>
+                    <li>Maintenance & support</li>
+                </ul>
+            </div>
+
+            <div class="service-card" data-tilt data-tilt-max="8">
+                <div class="service-icon">🚀</div>
+                <h3>Full Stack Solutions</h3>
+                <p>Complete development services from concept to deployment with ongoing support and maintenance.</p>
+                <ul class="service-features">
+                    <li>Project consultation & planning</li>
+                    <li>Full lifecycle development</li>
+                    <li>DevOps & CI/CD setup</li>
+                    <li>Code review & optimization</li>
+                    <li>Testing & quality assurance</li>
+                    <li>Post-launch support</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <div class="section-label">Expertise</div>
+            <h2 class="section-title">Technical Mastery</h2>
+            <p class="section-subtitle">Cutting-edge technologies and tools that power exceptional solutions</p>
+        </div>
+
+        <div class="skills-container">
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><span class="skill-icon">📱</span> Mobile Development</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Flutter</span>
+                            <span class="skill-level">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Kotlin</span>
+                            <span class="skill-level">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Dart</span>
+                            <span class="skill-level">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="95"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><span class="skill-icon">⚡</span> Backend & APIs</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-level">92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="92"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Django/Flask</span>
+                            <span class="skill-level">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">REST APIs</span>
+                            <span class="skill-level">93%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="93"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><span class="skill-icon">🌐</span> Web Development</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">WordPress</span>
+                            <span class="skill-level">94%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="94"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Shopify</span>
+                            <span class="skill-level">91%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="91"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML/CSS/JS</span>
+                            <span class="skill-level">96%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="96"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><span class="skill-icon">🎨</span> Design Tools</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Photoshop</span>
+                            <span class="skill-level">97%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="97"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Illustrator</span>
+                            <span class="skill-level">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">UI/UX Design</span>
+                            <span class="skill-level">93%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-progress="93"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">A showcase of excellence across mobile, web, and design</p>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card" data-tilt data-tilt-max="6">
+                <div class="project-image">
+                    <div class="project-emoji">📱</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span class="project-tag">Flutter</span>
+                        <span class="project-tag">Firebase</span>
+                        <span class="project-tag">Mobile</span>
+                    </div>
+                    <h3>E-Commerce Mobile App</h3>
+                    <p class="project-desc">Feature-rich shopping app with real-time inventory, secure payments, and smooth animations for iOS and Android.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <span class="stat-icon">⭐</span>
+                            <span>5.0 Rating</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="stat-icon">👥</span>
+                            <span>10K+ Users</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt data-tilt-max="6">
+                <div class="project-image">
+                    <div class="project-emoji">🛒</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span class="project-tag">Shopify</span>
+                        <span class="project-tag">Custom Theme</span>
+                        <span class="project-tag">E-Commerce</span>
+                    </div>
+                    <h3>Fashion Store Shopify</h3>
+                    <p class="project-desc">Custom Shopify store with advanced filtering, wishlist, and seamless checkout that increased conversions by 40%.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <span class="stat-icon">📈</span>
+                            <span>40% Growth</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="stat-icon">💰</span>
+                            <span>$50K+ Sales</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt data-tilt-max="6">
+                <div class="project-image">
+                    <div class="project-emoji">⚡</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Django</span>
+                        <span class="project-tag">API</span>
+                    </div>
+                    <h3>RESTful API Platform</h3>
+                    <p class="project-desc">Scalable backend API serving 100K+ daily requests with authentication, data processing, and real-time features.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <span class="stat-icon">🚀</span>
+                            <span>99.9% Uptime</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="stat-icon">⚡</span>
+                            <span>&lt;100ms Response</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt data-tilt-max="6">
+                <div class="project-image">
+                    <div class="project-emoji">🌐</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span class="project-tag">WordPress</span>
+                        <span class="project-tag">Custom Plugin</span>
+                        <span class="project-tag">SEO</span>
+                    </div>
+                    <h3>Corporate Website</h3>
+                    <p class="project-desc">Modern WordPress site with custom plugins, advanced SEO, and lightning-fast performance achieving 95+ PageSpeed score.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <span class="stat-icon">📊</span>
+                            <span>95+ PageSpeed</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="stat-icon">🎯</span>
+                            <span>SEO Optimized</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt data-tilt-max="6">
+                <div class="project-image">
+                    <div class="project-emoji">🎨</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span class="project-tag">Photoshop</span>
+                        <span class="project-tag">Illustrator</span>
+                        <span class="project-tag">Branding</span>
+                    </div>
+                    <h3>Brand Identity Package</h3>
+                    <p class="project-desc">Complete brand design including logo, business cards, social media templates, and marketing materials for tech startup.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <span class="stat-icon">🎨</span>
+                            <span>50+ Assets</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="stat-icon">✨</span>
+                            <span>Award Winner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt data-tilt-max="6">
+                <div class="project-image">
+                    <div class="project-emoji">📲</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span class="project-tag">Kotlin</span>
+                        <span class="project-tag">Android</span>
+                        <span class="project-tag">Native</span>
+                    </div>
+                    <h3>Health Tracking App</h3>
+                    <p class="project-desc">Native Android fitness app with activity tracking, meal planning, and social features built with Kotlin and Material Design.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <span class="stat-icon">⭐</span>
+                            <span>4.8 Rating</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="stat-icon">💪</span>
+                            <span>5K+ Downloads</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="section-header">
+            <div class="section-label">Client Reviews</div>
+            <h2 class="section-title">What Clients Say</h2>
+            <p class="section-subtitle">Real feedback from satisfied clients worldwide</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Zain delivered an exceptional Flutter app that exceeded all expectations. His attention to detail, clean code, and ability to meet tight deadlines made the entire process smooth. Highly recommend!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JD</div>
+                    <div class="author-info">
+                        <h4>John Davidson</h4>
+                        <p>CEO, TechStart Inc.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Outstanding Shopify development! Our sales increased by 40% within the first month. Zain's technical expertise and creative solutions made our e-commerce vision a reality. A true professional!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <h4>Sarah Martinez</h4>
+                        <p>Owner, Fashion Boutique</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "The Python API Zain built handles our entire backend seamlessly. Fast, secure, and scalable. His problem-solving skills and dedication to quality are unmatched. Will definitely work with him again!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MK</div>
+                    <div class="author-info">
+                        <h4>Michael Khan</h4>
+                        <p>CTO, DataFlow Solutions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Incredible design work! Zain created our entire brand identity with stunning visuals in Photoshop and Illustrator. The results are professional, modern, and perfectly capture our vision. Simply amazing!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">EP</div>
+                    <div class="author-info">
+                        <h4>Emily Peterson</h4>
+                        <p>Marketing Director, Creative Co.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Best WordPress developer I've worked with! Fast loading, SEO optimized, and beautiful design. Zain's expertise in custom plugins and optimization transformed our online presence completely."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RL</div>
+                    <div class="author-info">
+                        <h4>Robert Lee</h4>
+                        <p>Founder, Digital Agency</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Zain's Kotlin expertise brought our Android app idea to life perfectly. Professional, responsive, and incredibly skilled. The app runs flawlessly and users love it. Couldn't ask for more!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AN</div>
+                    <div class="author-info">
+                        <h4>Alex Norton</h4>
+                        <p>Product Manager, FitLife</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Let's Work Together</h2>
+            <p class="section-subtitle">Ready to bring your project to life? Let's discuss your vision</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Contact Information</h3>
+                <div class="contact-methods">
+                    <a href="mailto:shahidzain014@gmail.com" class="contact-method">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-info">
+                            <h4>Email</h4>
+                            <p>shahidzain014@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/923473753575" target="_blank" class="contact-method">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-info">
+                            <h4>WhatsApp</h4>
+                            <p>+92 347 3753575</p>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/syed-zainulabideen-/" target="_blank" class="contact-method">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-info">
+                            <h4>LinkedIn</h4>
+                            <p>Connect professionally</p>
+                        </div>
+                    </a>
+                    <div class="contact-method">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-info">
+                            <h4>Location</h4>
+                            <p>Pakistan (Remote Available)</p>
+                        </div>
+                    </div>
+                </div>
+                <h4 style="margin-top: 2.5rem; font-size: 1.3rem; font-weight: 800;">Follow Me</h4>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/syed-zainulabideen-/" target="_blank" class="social-link">💼</a>
+                    <a href="https://github.com/ZaynShah231/" target="_blank" class="social-link">💻</a>
+                    <a href="mailto:shahidzain014@gmail.com" class="social-link">📧</a>
+                    <a href="https://wa.me/923473753575" target="_blank" class="social-link">💬</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3>Why Choose Me?</h3>
+                <ul class="service-features">
+                    <li>2+ years of proven development excellence</li>
+                    <li>Full stack expertise across platforms</li>
+                    <li>Professional certified designer</li>
+                    <li>Clean, production-ready code</li>
+                    <li>100% client satisfaction guarantee</li>
+                    <li>On-time delivery with clear communication</li>
+                    <li>Complete lifecycle support</li>
+                    <li>Flutter, Kotlin, Python mastery</li>
+                    <li>Adobe certified (Photoshop & Illustrator)</li>
+                    <li>Post-launch support included</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Syed Zain Ul Abideen. All rights reserved. Crafting exceptional digital experiences with passion and precision.</p>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top">↑</div>
+
+    <script>
+        // ===== GSAP ScrollTrigger =====
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ===== Custom Cursor =====
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { duration: 0.3, left: e.clientX, top: e.clientY });
+            gsap.to(cursorDot, { duration: 0.1, left: e.clientX, top: e.clientY });
+        });
+
+        document.querySelectorAll('a, button, .btn, .service-card, .project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        });
+
+        // ===== Particles.js =====
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#00FFF0' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#00FFF0',
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: true,
+                    out_mode: 'out'
+                }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: true, mode: 'grab' },
+                    onclick: { enable: true, mode: 'push' }
+                }
+            }
+        });
+
+        // ===== Navigation Scroll =====
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ===== Mobile Menu =====
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // ===== Smooth Scroll =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target?.scrollIntoView({ behavior: 'smooth' });
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===== Counter Animation =====
+        const animateCounter = (element, target) => {
+            gsap.to(element, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                onUpdate: function() {
+                    element.innerHTML = Math.floor(this.targets()[0].innerHTML) + (target === 100 ? '%' : '+');
+                }
+            });
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (!statNumber.classList.contains('animated')) {
+                        statNumber.classList.add('animated');
+                        animateCounter(statNumber, parseInt(statNumber.dataset.target));
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat').forEach(stat => statsObserver.observe(stat));
+
+        // ===== Skill Bars Animation =====
+        const skillsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+                        if (!bar.classList.contains('animated')) {
+                            bar.classList.add('animated');
+                            setTimeout(() => {
+                                bar.style.width = bar.dataset.progress + '%';
+                            }, 200);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.skill-category').forEach(cat => skillsObserver.observe(cat));
+
+        // ===== GSAP Animations =====
+        gsap.from('.hero-badge', { opacity: 0, y: -30, duration: 0.8, delay: 0.2 });
+        gsap.from('.hero-title', { opacity: 0, y: 30, duration: 0.8, delay: 0.4 });
+        gsap.from('.hero-role', { opacity: 0, y: 30, duration: 0.8, delay: 0.6 });
+        gsap.from('.hero-bio', { opacity: 0, y: 30, duration: 0.8, delay: 0.8 });
+        gsap.from('.hero-email', { opacity: 0, y: 30, duration: 0.8, delay: 1 });
+        gsap.from('.hero-buttons', { opacity: 0, y: 30, duration: 0.8, delay: 1.2 });
+
+        // Scroll animations
+        gsap.utils.toArray('.service-card, .project-card, .testimonial-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                y: 60,
+                duration: 0.8,
+                delay: i * 0.1
+            });
+        });
+
+        // ===== Vanilla Tilt =====
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+            max: 8,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+
+        // ===== Scroll to Top =====
+        const scrollTop = document.querySelector('.scroll-top');
+
+        window.addEventListener('scroll', () => {
+            scrollTop.classList.toggle('visible', window.scrollY > 500);
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== Magnetic Buttons =====
+        document.querySelectorAll('.btn, .nav-cta').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3
+                });
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.5 });
+            });
+        });
+
+        // ===== Parallax Orbs =====
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, i) => {
+                const speed = (i + 1) * 20;
+                gsap.to(orb, {
+                    x: (mouseX - 0.5) * speed,
+                    y: (mouseY - 0.5) * speed,
+                    duration: 1
+                });
+            });
+        });
+    </script>
+</body>
+</html>
